@@ -61,6 +61,17 @@ function go(label, href) {
   });
   return a;
 }
+// 서버가 있으면 RAG 답변을, 없거나 실패하면 브라우저 검색 결과를 쓴다.
+async function remote(q) {
+  const res = await fetch(API_URL + '/ai/search', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: q.slice(0, 200) }), signal: AbortSignal.timeout(70000) });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+function source(s) {
+  return el('article', {}, el('small', { textContent: s.type }), el('h3', { textContent: s.name }), el('p', { textContent: s.summary }),
+    el('div', { className: 'links' }, go('보기', s.link.replace('https://chae-ring.github.io/likelion-re/', ''))));
+}
 function reply(q) {
   if (/^(안녕|하이|ㅎㅇ|hello|hi)/i.test(q)) return say('bot', el('p', { textContent: '안녕하세요! 프로젝트, 기술, 스터디, 활동 중 궁금한 걸 물어보세요.' }));
   const found = search(q);
@@ -70,9 +81,21 @@ function reply(q) {
       el('small', { textContent: d.tag }), el('h3', { textContent: d.name }), el('p', { textContent: d.summary }),
       el('div', { className: 'links' }, ...d.links.map(l => go(...l))))));
 }
-function ask(q) {
+async function ask(q) {
   say('me', el('p', { textContent: q }));
-  const answer = reply(q);
+  let answer;
+  if (API_URL) {
+    const waiting = say('bot', el('p', { textContent: '답변을 준비하고 있어요…' }));
+    try {
+      const data = await remote(q);
+      answer = say('bot', el('p', { textContent: data.answer }), ...data.sources.map(source));
+    } catch {
+      answer = reply(q);
+    }
+    waiting.remove();
+  } else {
+    answer = reply(q);
+  }
   $('#log').scrollTop = answer.offsetTop - 60; // 답변의 첫 줄부터 보이게
 }
 function toggle(open) {

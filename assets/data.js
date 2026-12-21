@@ -1,3 +1,5 @@
+// 백엔드를 배포하면 주소를 넣는다. 예: 'https://likelion-re.onrender.com' (비우면 브라우저 검색)
+const API_URL = '';
 const P = (id, name, event, field, summary, features, keywords, links = []) => ({ id, name, event, field, summary, features, keywords, links });
 const PROJECTS = [
   P('conv','편(하게) 의(자에 앉을 수 있는) 점','학교대항전','지도','빈 테이블을 미리 알고 가는 편의점 좌석 공유 지도',['카카오맵으로 주변 편의점 확인','좌석 있음·없음·불확실 상태 공유','방문 후 좌석 현황 제보'],'카카오맵 지도 위치 크라우드소싱 편의점 좌석 공간 자리 캠퍼스',[['서비스','https://convi-seat-finder.vercel.app/']]),
