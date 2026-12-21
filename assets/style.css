@@ -24,7 +24,11 @@ header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-betwee
 nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;white-space:nowrap}
 nav a{color:var(--gray);text-decoration:none;font-size:14px}nav a:hover{color:var(--deep)}
 #open{background:none;color:var(--ink);display:flex;padding:4px}
-#visitors{color:var(--gray);font-size:12px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px}
+#visitors{display:flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--gray);font-size:11px;letter-spacing:.04em;white-space:nowrap}
+#visitors::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+#visitors b{color:var(--ink)}
+#visitors:empty{display:none}
 
 /* ── 첫 화면 ── */
 .hero{min-height:calc(100vh - 61px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#000d 0%,#0009 50%,#0004 100%),linear-gradient(0deg,#000 0%,#0000 25%),url(../img/animal.jpg) center 55%/cover no-repeat}
@@ -93,7 +97,7 @@ nav a{color:var(--gray);text-decoration:none;font-size:14px}nav a:hover{color:va
 @media(max-width:700px){
   html{scroll-padding-top:96px}
   section{padding-top:56px;padding-bottom:56px}
-  header{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px}
+  header{display:grid;grid-template-columns:1fr auto;gap:6px}
   header nav{grid-column:1/-1;grid-row:2;margin:0;max-width:100%}
   .hero{min-height:80vh;background-position:center}
   .tracks a{grid-template-columns:1fr 24px;gap:4px 12px;padding:20px 0}

@@ -35,6 +35,7 @@ async function showVisitors() {
   const res = await fetch(`https://abacus.jasoncameron.dev/${first ? 'hit' : 'get'}/chae-ring-likelion-re/visitors`);
   if (!res.ok) return;
   if (first) localStorage.setItem('visited', '1');
-  $('#visitors').textContent = 'visitor ' + (await res.json()).value.toLocaleString();
+  const { value } = await res.json();
+  $('#visitors').replaceChildren('visitor', el('b', { textContent: value.toLocaleString() }));
 }
 showVisitors().catch(() => {}); // 세지 못해도 사이트는 그대로 보인다
