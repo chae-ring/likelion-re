@@ -28,3 +28,13 @@ $('#tracks').append(...TRACKS.map((t, i) => el('a', { href: 'curriculum.html#t' 
 
 $('#gallery-list').append(...GALLERY.map(([file, alt, caption]) => el('figure', {},
   el('img', { src: `img/${file}.jpg`, alt, loading: 'lazy' }), el('figcaption', { textContent: caption }))));
+
+// 방문자 수: 같은 브라우저는 처음 한 번만 올리고, 그다음부터는 읽기만 한다.
+async function showVisitors() {
+  const first = location.hostname === 'chae-ring.github.io' && !localStorage.getItem('visited');
+  const res = await fetch(`https://abacus.jasoncameron.dev/${first ? 'hit' : 'get'}/chae-ring-likelion-re/visitors`);
+  if (!res.ok) return;
+  if (first) localStorage.setItem('visited', '1');
+  $('#visitors').textContent = 'visitor ' + (await res.json()).value.toLocaleString();
+}
+showVisitors().catch(() => {}); // 세지 못해도 사이트는 그대로 보인다
