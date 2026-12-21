@@ -18,7 +18,9 @@ function show(filter) {
 const chip = (text, onclick) => el('button', { type: 'button', textContent: text, onclick });
 $('#filters').append(...['전체', '학교대항전', '아이디어톤', '중앙해커톤'].map(t => chip(t, () => show(t))));
 show('전체');
-$('#weeks').append(...WEEKS.map(w => el('li', { textContent: w })));
+$('#tracks').append(...TRACKS.map((t, i) => el('details', { open: i === 0 },
+  el('summary', {}, el('b', { textContent: t.name }), el('small', { textContent: t.term }), el('span', { textContent: t.summary })),
+  el('ul', { className: 'weeks' }, ...t.weeks.map(([w, topic]) => el('li', {}, el('small', { textContent: w }), ' ' + topic))))));
 
 // 검색: 질문에서 의미 없는 말과 조사를 걷어내고, 기록의 필드별 가중치로 점수를 매긴다.
 const STOP = new Set(['프로젝트','서비스','찾아줘','찾아','알려줘','보여줘','정리해','해줘','만든','만들었던','있어','있나','있는','비슷한','같은','관련','어떻게','무엇','뭐','줘','선배','선배들','사용한','쓴']);
@@ -48,18 +50,17 @@ function search(q) {
   return scored.filter(r => r.score >= best * 0.25).slice(0, 5);
 }
 function ask(q) {
-  $('#q').value = q;
   const found = search(q);
   $('#answer').replaceChildren(
-    el('p', { className: 'lead', textContent: found.length ? `기록 ${found.length}건을 찾았습니다.` : '관련 기록을 찾지 못했습니다. 기술 이름이나 주제어로 다시 검색해 보세요.' }),
-    ...found.map(({ d, hit }) => el('article', { className: 'result' },
+    el('p', { className: 'lead', textContent: found.length ? `검색 결과 ${found.length}건` : '검색 결과가 없습니다.' }),
+    ...found.map(({ d }) => el('article', { className: 'result' },
       el('small', { textContent: d.tag }), el('h3', { textContent: d.name }), el('p', { textContent: d.summary }),
-      el('p', { className: 'why', textContent: '일치: ' + hit.join(', ') }),
       el('div', { className: 'links' }, ...d.links.map(([l, h]) => {
         const a = linkTo(l, h);
-        if (h.startsWith('#p-')) a.addEventListener('click', () => show('전체'));
+        if (h[0] === '#') a.addEventListener('click', () => { $('#finder').close(); if (h.startsWith('#p-')) show('전체'); });
         return a;
       })))));
 }
 $('#form').addEventListener('submit', e => { e.preventDefault(); if ($('#q').value.trim()) ask($('#q').value.trim()); });
-$('#chips').append(...['Spring Boot로 만든 프로젝트 찾아줘', '공간 예약 서비스와 비슷한 프로젝트 있어?', '지도 쓴 프로젝트', '14기 활동을 정리해 줘'].map(t => chip(t, () => ask(t))));
+$('#open').addEventListener('click', () => $('#finder').showModal());
+$('#finder').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
