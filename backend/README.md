@@ -14,14 +14,14 @@ Java 17 · Spring Boot · Spring Data JPA · Spring AI
     ./gradlew test
 
 ## RAG 켜기
-환경변수 `SPRING_PROFILES_ACTIVE=ai`, `GEMINI_API_KEY=...` (키는 커밋하지 않는다)
+환경변수 `GEMINI_API_KEY`가 있으면 자동으로 켜진다 (키는 커밋하지 않는다)
 
 흐름: 기록을 임베딩 → 질문과 가까운 5건 검색 → 그 기록만 근거로 Gemini 가 답변 → 출처 반환.
 임베딩이나 LLM 호출이 실패하면 키워드 검색 결과를 돌려준다.
 
 ## 배포 (Render 예시)
 1. New → Web Service → 이 저장소, Root Directory `backend`, Runtime Docker
-2. 환경변수에 위 두 값을 넣는다
+2. 환경변수 `GEMINI_API_KEY`를 넣는다 (저장소의 `render.yaml`을 쓰면 1번은 자동)
 3. 배포 주소를 `assets/data.js` 의 `API_URL` 에 넣고 커밋
 
 PostgreSQL(Neon 등)은 `SPRING_DATASOURCE_URL`(`jdbc:postgresql://...`), `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.

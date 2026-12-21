@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: likelion-re
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /projects
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
