@@ -19,7 +19,7 @@ const chip = (text, onclick) => el('button', { type: 'button', textContent: text
 $('#filters').append(...['전체', '학교대항전', '아이디어톤', '중앙해커톤'].map(t => chip(t, () => show(t))));
 show('전체');
 $('#tracks').append(...TRACKS.map((t, i) => el('a', { href: 'curriculum.html#t' + i },
-  el('small', { textContent: t.term }), el('h3', { textContent: t.name }), el('p', { textContent: t.summary }), el('b', { textContent: '커리큘럼 →' }))));
+  el('h3', { textContent: t.name }), el('p', { textContent: t.summary }), el('small', { textContent: t.term }), el('span', { textContent: '→', ariaHidden: 'true' }))));
 
 // 검색: 질문에서 의미 없는 말과 조사를 걷어내고, 기록의 필드별 가중치로 점수를 매긴다.
 const STOP = new Set(['프로젝트','서비스','찾아줘','찾아','알려줘','보여줘','정리해','해줘','만든','만들었던','있어','있나','있는','비슷한','같은','관련','어떻게','무엇','뭐','줘','선배','선배들','사용한','쓴']);
