@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커리큘럼 · LIKELION:RE</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./">LIKELION<span>:RE</span></a>
+  <nav><a href="#t0">기획</a><a href="#t1">디자인</a><a href="#t2">프론트엔드</a><a href="#t3">백엔드</a><a href="./#study">← 돌아가기</a></nav>
+</header>
+<main id="list"></main>
+<footer>멋쟁이사자처럼 단국대학교 14기 · 함께해서 좋았습니다 🦁</footer>
+<script src="assets/data.js"></script>
+<script>
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+document.querySelector('#list').append(...TRACKS.map((t, i) => el('section', { className: 'cur', id: 't' + i },
+  el('p', { className: 'kicker', textContent: t.term + ' 커리큘럼' }),
+  el('h2', { textContent: t.name }),
+  el('p', { textContent: t.summary }),
+  el('ul', { className: 'weeks' }, ...t.weeks.map(([w, topic]) => el('li', {}, el('small', { textContent: w }), ' ' + topic))),
+  ...(t.name === '백엔드' ? [el('p', { className: 'links' }, el('a', { href: 'https://github.com/chae-ring/dku-likelion-backend-study', target: '_blank', rel: 'noopener', textContent: '실습 저장소 ↗' }))] : []))));
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' });
+</script>
+</body>
+</html>
