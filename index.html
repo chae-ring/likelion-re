@@ -7,7 +7,7 @@
 <title>LIKELION:RE · 단국대 멋쟁이사자처럼 아카이브</title>
 <meta name="description" content="단국대학교 멋쟁이사자처럼의 프로젝트와 활동 기록을 모으고 다시 찾아 쓰는 아카이브">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🦁</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <header>
@@ -16,7 +16,7 @@
   <button id="open" type="button" aria-label="검색 챗봇 열기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 </header>
 <aside id="finder" aria-label="기록 챗봇" hidden>
-  <div class="chat-head"><div><b>LIKELION:RE 챗봇</b><small>동아리 기록에서 찾아 답해요</small></div><button id="close" type="button" >✕ 닫기</button></div>
+  <div class="chat-head"><div><b>LIKELION:RE 챗봇</b><small>동아리 기록에서 찾아 답해요</small></div><button id="close" type="button">✕ 닫기</button></div>
   <div id="log" aria-live="polite"></div>
   <form id="form">
     <input id="q" placeholder="메시지를 입력하세요" aria-label="메시지" autocomplete="off">
@@ -41,20 +41,8 @@
 <section id="timeline" class="tint">
   <p class="kicker">활동 타임라인</p>
   <h2>우리의 1년</h2>
-  <ol class="timeline">
-    <li><time>2–3월</time><b>아기사자 모집</b></li>
-    <li><time>3.18</time><b>OT</b></li>
-    <li><time>봄–여름</time><b>트랙별 스터디</b></li>
-    <li><time>4월 초</time><b>학교대항전</b></li>
-    <li><time>4.30–6.1</time><b>아이디어톤</b><span>4팀 중 1팀 본선 진출</span></li>
-    <li><time>여름방학</time><b>중앙해커톤</b><span>SJF 트랙 예선 진출</span></li>
-    <li><time>11.15</time><b>용용톤</b><span>5개 대학 공동 개최</span></li>
-  </ol>
-  <div class="awards">
-    <article><small>중앙해커톤 · SJF 트랙</small><h3>예선 진출</h3><p>팀 「안녕하세요여우원숭이입니다」</p></article>
-    <article><small>아이디어톤 · 1차 심사</small><h3>본선 진출</h3><p>참가 4팀 중 1팀</p></article>
-    <article><small>용용톤 2026</small><h3>공동 개최</h3><p>강남대 · 경희대 · 단국대 · 명지대 · 한국외대</p></article>
-  </div>
+  <ol class="timeline" id="timeline-list"></ol>
+  <div id="awards" class="awards"></div>
 </section>
 
 <section id="study">
@@ -66,22 +54,14 @@
 <section id="gallery" class="tint">
   <p class="kicker">현장 기록</p>
   <h2>함께한 순간들</h2>
-  <div class="gallery">
-    <figure><img src="img/ot.jpg" alt="OT 운영진 소개" loading="lazy"><figcaption>OT · 운영진 소개</figcaption></figure>
-    <figure><img src="img/ot-clap.jpg" alt="OT에서 박수 치는 부원들" loading="lazy"><figcaption>OT</figcaption></figure>
-    <figure><img src="img/fe.jpg" alt="프론트엔드 트랙 학습 발표" loading="lazy"><figcaption>프론트엔드 2주차 발표</figcaption></figure>
-    <figure><img src="img/y-all.jpg" alt="용용톤 행사장 전경" loading="lazy"><figcaption>용용톤 2026</figcaption></figure>
-    <figure><img src="img/y-hall.jpg" alt="용용톤 행사장" loading="lazy"><figcaption>용용톤 2026</figcaption></figure>
-    <figure><img src="img/y-work.jpg" alt="용용톤 팀 작업" loading="lazy"><figcaption>팀 작업</figcaption></figure>
-    <figure><img src="img/y-p1.jpg" alt="용용톤 발표" loading="lazy"><figcaption>발표</figcaption></figure>
-    <figure><img src="img/y-p2.jpg" alt="용용톤 팀 소개" loading="lazy"><figcaption>팀 소개</figcaption></figure>
-    <figure><img src="img/y-note.jpg" alt="용용톤 방명록" loading="lazy"><figcaption>방명록</figcaption></figure>
-  </div>
+  <div id="gallery-list" class="gallery"></div>
 </section>
-
 </main>
 <footer>멋쟁이사자처럼 단국대학교 14기</footer>
-<script src="assets/data.js?v=13"></script>
-<script src="assets/app.js?v=13"></script>
+<script src="assets/data.js?v=14"></script>
+<script src="assets/common.js?v=14"></script>
+<script src="assets/main.js?v=14"></script>
+<script src="assets/search.js?v=14"></script>
+<script src="assets/chat.js?v=14"></script>
 </body>
 </html>
