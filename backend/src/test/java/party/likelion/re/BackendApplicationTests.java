@@ -3,6 +3,7 @@ package party.likelion.re;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,11 @@ class BackendApplicationTests {
 
 	@Autowired
 	MockMvc mvc;
+
+	@Test
+	void 첫_주소는_사이트로_보낸다() throws Exception {
+		mvc.perform(get("/")).andExpect(redirectedUrl("https://chae-ring.github.io/likelion-re/"));
+	}
 
 	@Test
 	void 프로젝트_10건을_돌려준다() throws Exception {
