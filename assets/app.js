@@ -48,18 +48,46 @@ function search(q) {
   const best = scored[0]?.score || 0;
   return scored.filter(r => r.score >= best * 0.25).slice(0, 5);
 }
-function ask(q) {
-  const found = search(q);
-  $('#answer').replaceChildren(
-    el('p', { className: 'lead', textContent: found.length ? `검색 결과 ${found.length}건` : '검색 결과가 없습니다.' }),
-    ...found.map(({ d }) => el('article', { className: 'result' },
-      el('small', { textContent: d.tag }), el('h3', { textContent: d.name }), el('p', { textContent: d.summary }),
-      el('div', { className: 'links' }, ...d.links.map(([l, h]) => {
-        const a = linkTo(l, h);
-        if (h[0] === '#') a.addEventListener('click', () => { $('#finder').close(); if (h.startsWith('#p-')) show('전체'); });
-        return a;
-      })))));
+function say(who, ...kids) {
+  const m = el('div', { className: 'msg ' + who }, ...kids);
+  $('#log').append(m);
+  return m;
 }
-$('#form').addEventListener('submit', e => { e.preventDefault(); if ($('#q').value.trim()) ask($('#q').value.trim()); });
-$('#open').addEventListener('click', () => $('#finder').showModal());
-$('#finder').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+function go(label, href) {
+  const a = linkTo(label, href);
+  if (href[0] === '#') a.addEventListener('click', () => {
+    if (href.startsWith('#p-')) show('전체');
+    if (matchMedia('(max-width:700px)').matches) toggle(false);
+  });
+  return a;
+}
+function reply(q) {
+  if (/^(안녕|하이|ㅎㅇ|hello|hi)/i.test(q)) return say('bot', el('p', { textContent: '안녕하세요! 프로젝트, 기술, 스터디, 활동 중 궁금한 걸 물어보세요.' }));
+  const found = search(q);
+  return say('bot',
+    el('p', { textContent: found.length ? `관련 기록 ${found.length}건을 찾았어요.` : '그 내용은 기록에서 찾지 못했어요. 기술 이름이나 주제어로 다시 물어봐 주세요.' }),
+    ...found.map(({ d }) => el('article', {},
+      el('small', { textContent: d.tag }), el('h3', { textContent: d.name }), el('p', { textContent: d.summary }),
+      el('div', { className: 'links' }, ...d.links.map(l => go(...l))))));
+}
+function ask(q) {
+  say('me', el('p', { textContent: q }));
+  const answer = reply(q);
+  $('#log').scrollTop = answer.offsetTop - 60; // 답변의 첫 줄부터 보이게
+}
+function toggle(open) {
+  $('#finder').hidden = !open;
+  if (!open) return $('#open').focus();
+  if (!$('#log').children.length) say('bot',
+    el('p', { textContent: '안녕하세요! 무엇을 찾고 계세요?' }),
+    el('div', { className: 'chips' }, ...['Spring Boot로 만든 프로젝트 찾아줘', '지도 쓴 프로젝트', '14기 활동을 정리해 줘'].map(t => el('button', { type: 'button', textContent: t, onclick: () => ask(t) }))));
+  $('#q').focus();
+}
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('#q').value.trim();
+  if (q) { $('#q').value = ''; ask(q); }
+});
+$('#open').addEventListener('click', () => toggle($('#finder').hidden));
+$('#close').addEventListener('click', () => toggle(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#finder').hidden) toggle(false); });
