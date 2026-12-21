@@ -32,6 +32,7 @@ public class Retriever implements ApplicationRunner {
 
 	private static final Logger log = LoggerFactory.getLogger(Retriever.class);
 	private static final int TOP_K = 5;
+	private static final long RETRY_MILLIS = 60_000;
 
 	private final ProjectRepository projects;
 	private final ActivityRepository activities;
@@ -40,6 +41,7 @@ public class Retriever implements ApplicationRunner {
 	// 서버가 뜬 직후에도 요청이 올 수 있어, 다 만든 뒤 통째로 바꿔 끼운다.
 	private volatile Map<String, Doc> docs = Map.of();
 	private volatile SimpleVectorStore vectors;
+	private long lastRetry;
 
 	public Retriever(ProjectRepository projects, ActivityRepository activities,
 			ObjectProvider<EmbeddingModel> embeddingModel) {
@@ -56,6 +58,10 @@ public class Retriever implements ApplicationRunner {
 		activities.findAll().forEach(a -> add(loaded, new Doc(a.getId(), a.getName(), a.getCategory(), a.getSummary(), "",
 				a.getKeywords(), a.getLink())));
 		docs = loaded;
+		index();
+	}
+
+	private void index() {
 		EmbeddingModel model = embeddingModel.getIfAvailable();
 		if (model == null) {
 			return;
@@ -66,7 +72,16 @@ public class Retriever implements ApplicationRunner {
 			vectors = store;
 		}
 		catch (RuntimeException e) {
-			log.warn("임베딩에 실패해 키워드 검색을 사용합니다.", e);
+			log.warn("임베딩에 실패해 키워드 검색을 사용합니다. 다음 질문 때 다시 시도합니다.", e);
+		}
+	}
+
+	/** 서버가 뜰 때 임베딩이 실패했으면 질문이 들어올 때 다시 만든다. 무료 한도를 아끼려고 1분에 한 번만 한다. */
+	private synchronized void retryIndex() {
+		long now = System.currentTimeMillis();
+		if (vectors == null && !docs.isEmpty() && now - lastRetry >= RETRY_MILLIS) {
+			lastRetry = now;
+			index();
 		}
 	}
 
@@ -75,6 +90,9 @@ public class Retriever implements ApplicationRunner {
 	}
 
 	public List<Doc> find(String question) {
+		if (vectors == null) {
+			retryIndex();
+		}
 		if (vectors != null) {
 			try {
 				return vectors.similaritySearch(SearchRequest.builder().query(question).topK(TOP_K).build())
