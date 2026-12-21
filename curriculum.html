@@ -5,7 +5,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>커리큘럼 · LIKELION:RE</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🦁</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <header>
@@ -14,7 +15,7 @@
 </header>
 <main id="list"></main>
 <footer>멋쟁이사자처럼 단국대학교 14기 · 함께해서 좋았습니다 🦁</footer>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=5"></script>
 <script>
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 document.querySelector('#list').append(...TRACKS.map((t, i) => el('section', { className: 'cur', id: 't' + i },

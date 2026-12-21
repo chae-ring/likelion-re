@@ -55,3 +55,5 @@ dialog::backdrop{background:#000c}
 .cur{padding-top:48px;padding-bottom:24px}.cur:last-of-type{padding-bottom:80px}.cur>p{color:var(--gray);margin:-18px 0 20px}
 .cur .weeks{list-style:none}
 .cur>p.kicker{color:var(--deep);margin:0}
+.team{max-width:560px}
+.made{list-style:none}.sub{margin-top:36px}
