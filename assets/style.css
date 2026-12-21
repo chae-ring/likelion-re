@@ -17,6 +17,7 @@ small{color:var(--deep);font-weight:700;font-size:12px}
 .chips button{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:13px;color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
 footer{background:var(--or);color:#141414;text-align:center;padding:40px 20px;font-weight:700}
+footer img{display:block;margin:12px auto 0}
 
 /* ── 상단 메뉴 ── */
 header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--side);background:#000000f2;border-bottom:1px solid var(--line)}
