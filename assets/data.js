@@ -1,7 +1,7 @@
 // 사이트에 보이는 내용은 모두 이 파일에 있다. 여기만 고치면 화면과 검색에 함께 반영된다.
 
-// 백엔드를 배포하면 주소를 넣는다. 예: 'https://likelion-re.onrender.com' (비우면 브라우저 검색)
-const API_URL = typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8080' : '';
+// 챗봇 서버 주소. 이 PC에서는 로컬 서버를 쓴다. (비우면 브라우저 검색만 사용)
+const API_URL = typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8080' : 'https://likelion-re.onrender.com';
 
 const PROJECTS = [
   {
